@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedRAG</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#111110;
+--surface:#1a1a18;
+--card:#1f1f1c;
+--border:#2f2f2c;
+--text:#f2efe7;
+--text2:#b1ada4;
+--text3:#7e7a73;
+--btn:#f2efe7;
+--btntext:#111110;
+}
+
+body.light{
+--bg:#f6f6f3;
+--surface:#ffffff;
+--card:#ffffff;
+--border:#e8e6df;
+--text:#b1aaaa;
+--text2:#4d4d4d;
+--text3:#8d8787;
+--btn:#111;
+--btntext:#fff;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+transition:.35s ease;
+overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+nav{
+height:72px;
+padding:0 42px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+background:var(--bg);
+position:sticky;
+top:0;
+z-index:50;
+}
+
+.brand{
+font-size:20px;
+letter-spacing:3px;
+font-weight:500;
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.nav-links{
+display:flex;
+gap:24px;
+font-size:14px;
+color:var(--text2);
+}
+
+.theme-btn{
+width:42px;
+height:42px;
+border-radius:50%;
+border:1px solid var(--border);
+background:var(--surface);
+cursor:pointer;
+font-size:18px;
+color:var(--text);
+transition:.25s;
+}
+
+.theme-btn:hover{
+transform:rotate(20deg) scale(1.06);
+}
+
+.hero{
+max-width:1180px;
+margin:auto;
+padding:90px 35px 50px;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:50px;
+align-items:center;
+}
+
+.hero h1{
+font-size:78px;
+line-height:1;
+font-weight:300;
+letter-spacing:-2px;
+margin-bottom:24px;
+}
+
+body.light .hero h1{
+color:#b0a8a8;
+letter-spacing:2px;
+}
+
+.hero p{
+font-size:17px;
+line-height:1.8;
+color:var(--text2);
+max-width:600px;
+}
+
+.badges{
+display:flex;
+gap:12px;
+margin-top:28px;
+flex-wrap:wrap;
+}
+
+.badge{
+padding:8px 14px;
+border:1px solid var(--border);
+font-size:12px;
+border-radius:30px;
+color:var(--text2);
+background:var(--surface);
+}
+
+.panel{
+background:var(--card);
+border:1px solid var(--border);
+padding:26px;
+border-radius:20px;
+}
+
+.panel h3{
+font-size:14px;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:20px;
+color:var(--text3);
+}
+
+.step{
+padding:15px 0;
+border-bottom:1px solid var(--border);
+}
+
+.step:last-child{border:none}
+
+.step strong{
+display:block;
+margin-bottom:4px;
+font-size:15px;
+}
+
+.step span{
+font-size:13px;
+color:var(--text2);
+}
+
+.workspace{
+max-width:1180px;
+margin:auto;
+padding:25px 35px 80px;
+display:grid;
+grid-template-columns:420px 1fr;
+gap:22px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:22px;
+padding:28px;
+}
+
+label{
+font-size:13px;
+display:block;
+margin-bottom:10px;
+color:var(--text3);
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.upload{
+border:1px dashed var(--border);
+padding:35px;
+text-align:center;
+border-radius:18px;
+margin-bottom:20px;
+cursor:pointer;
+background:var(--surface);
+}
+
+.upload input{display:none}
+
+textarea{
+width:100%;
+min-height:130px;
+resize:vertical;
+background:var(--surface);
+border:1px solid var(--border);
+color:var(--text);
+padding:16px;
+border-radius:16px;
+font-size:15px;
+outline:none;
+}
+
+.btn{
+margin-top:18px;
+width:100%;
+padding:15px;
+border:none;
+border-radius:16px;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+background:var(--btn);
+color:var(--btntext);
+}
+
+.result{
+min-height:580px;
+}
+
+.empty{
+display:flex;
+height:100%;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:var(--text3);
+text-align:center;
+}
+
+.report{
+white-space:pre-wrap;
+line-height:1.8;
+font-size:15px;
+color:var(--text2);
+}
+
+footer{
+padding:35px;
+text-align:center;
+border-top:1px solid var(--border);
+color:var(--text3);
+font-size:13px;
+margin-top:30px;
+}
+
+@media(max-width:960px){
+.hero,.workspace{
+grid-template-columns:1fr;
+}
+.hero h1{font-size:52px}
+nav{
+padding:0 20px;
+}
+.nav-links{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="brand">MEDRAG</div>
+
+<div class="nav-right">
+<div class="nav-links">
+<a href="#workspace">Workspace</a>
+<a href="#">Pipeline</a>
+<a href="#">Docs</a>
+</div>
+
+<button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Radiology Reports by Intelligent Agents</h1>
+
+<p>
+A modern multi-agent medical RAG system for radiology assistance.
+Upload scans, ask clinical questions, retrieve evidence, validate outputs,
+and generate patient-friendly summaries instantly.
+</p>
+
+<div class="badges">
+<div class="badge">4 AI Agents</div>
+<div class="badge">FAISS Search</div>
+<div class="badge">Vision Ready</div>
+<div class="badge">Evidence Grounded</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>Pipeline</h3>
+
+<div class="step">
+<strong>01 Retrieval</strong>
+<span>Hybrid Dense + BM25 + RRF Ranking</span>
+</div>
+
+<div class="step">
+<strong>02 Generation</strong>
+<span>Vision Model X creates grounded reports</span>
+</div>
+
+<div class="step">
+<strong>03 Validation</strong>
+<span>Validator AI checks factual confidence</span>
+</div>
+
+<div class="step">
+<strong>04 Refinement</strong>
+<span>Refiner AI improves output & summary</span>
+</div>
+</div>
+</section>
+
+<section class="workspace" id="workspace">
+
+<div class="card">
+<label>Upload X-ray / Scan</label>
+
+<label class="upload">
+<input type="file" id="imgInput">
+Drop image or click to upload
+</label>
+
+<label>Clinical Query</label>
+<textarea id="queryInput" placeholder="Any pleural effusion or consolidation?"></textarea>
+
+<button class="btn" onclick="runAnalysis()">Generate Report</button>
+</div>
+
+<div class="card result">
+<div class="empty" id="emptyState">
+<h3 style="margin-bottom:10px;color:var(--text2)">No report yet</h3>
+<p>Submit a query and image to generate output.</p>
+</div>
+
+<div id="reportWrap" style="display:none">
+<h3 style="margin-bottom:18px;color:var(--text2)">Generated Report</h3>
+<div class="report" id="reportBody"></div>
+
+<button class="btn" onclick="copyReport()">Copy Report</button>
+</div>
+</div>
+
+</section>
+
+<footer>
+MedRAG v2 • Research & Educational Use Only
+</footer>
+
+<script>
+let currentReport='';
+
+function toggleTheme(){
+document.body.classList.toggle('light');
+
+const btn=document.getElementById('themeBtn');
+
+if(document.body.classList.contains('light')){
+btn.innerHTML='🌙';
+localStorage.setItem('theme','light');
+}else{
+btn.innerHTML='☀️';
+localStorage.setItem('theme','dark');
+}
+}
+
+(function(){
+if(localStorage.getItem('theme')==='light'){
+document.body.classList.add('light');
+document.getElementById('themeBtn').innerHTML='🌙';
+}
+})();
+
+async function runAnalysis(){
+const query=document.getElementById('queryInput').value.trim();
+
+if(!query){
+alert("Enter clinical query");
+return;
+}
+
+const fd=new FormData();
+fd.append("query",query);
+
+const file=document.getElementById("imgInput").files[0];
+if(file) fd.append("image",file);
+
+document.getElementById("emptyState").innerHTML="Generating report...";
+
+try{
+const res=await fetch('/analyze',{
+method:'POST',
+body:fd
+});
+
+const data=await res.json();
+
+if(data.success){
+currentReport=data.final_report || "No report generated.";
+
+document.getElementById("emptyState").style.display="none";
+document.getElementById("reportWrap").style.display="block";
+document.getElementById("reportBody").textContent=currentReport;
+}else{
+document.getElementById("emptyState").innerHTML="Error generating report.";
+}
+}
+catch(err){
+document.getElementById("emptyState").innerHTML="Connection error.";
+}
+}
+
+function copyReport(){
+navigator.clipboard.writeText(currentReport);
+alert("Copied");
+}
+</script>
+
+</body>
+</html>
